@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnyxSoul</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent);
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Glowing grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        /* Center glow */
+        .center-glow {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08), rgba(30, 27, 75, 0.05), transparent);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* Main content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* OnyxSoul Icon / Logo */
+        .logo-container {
+            position: relative;
+            width: 140px; height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoEntrance 1.5s ease-out;
+        }
+
+        @keyframes logoEntrance {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            60% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .logo-ring {
+            position: absolute;
+            width: 140px; height: 140px;
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            border-radius: 50%;
+            animation: spinRing 8s linear infinite;
+        }
+
+        .logo-ring::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: 50%;
+            transform: translateX(-50%);
+            width: 8px; height: 8px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #8b5cf6, 0 0 30px #8b5cf6;
+        }
+
+        .logo-ring-2 {
+            position: absolute;
+            width: 160px; height: 160px;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 50%;
+            animation: spinRing 12s linear infinite reverse;
+        }
+
+        .logo-ring-2::before {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 50%;
+            transform: translateX(-50%);
+            width: 6px; height: 6px;
+            background: #a78bfa;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #a78bfa;
+        }
+
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-icon {
+            width: 80px; height: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-icon svg {
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c4b5fd, #8b5cf6, #6d28d9, #a78bfa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite, titleEntrance 1s ease-out 0.3s both;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            color: rgba(167, 139, 250, 0.5);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            animation: titleEntrance 1s ease-out 0.6s both;
+        }
+
+        /* The Button */
+        .onyx-btn-wrapper {
+            position: relative;
+            animation: titleEntrance 1s ease-out 0.9s both;
+            margin-top: 1rem;
+        }
+
+        .onyx-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: #e0d5ff;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(109, 40, 217, 0.25));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .onyx-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(109, 40, 217, 0.5));
+            border-radius: 60px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .onyx-btn::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #8b5cf6, #6d28d9, #a78bfa, #8b5cf6);
+            background-size: 400% 400%;
+            border-radius: 62px;
+            z-index: -2;
+            opacity: 0;
+            animation: borderGlow 3s linear infinite;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .onyx-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            color: #fff;
+            box-shadow:
+                0 10px 40px rgba(139, 92, 246, 0.4),
+                0 0 80px rgba(139, 92, 246, 0.15),
+                inset 0 0 30px rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.8);
+        }
+
+        .onyx-btn:hover::before { opacity: 1; }
+        .onyx-btn:hover::after { opacity: 1; }
+
+        .onyx-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-icon {
+            width: 24px; height: 24px;
+            transition: transform 0.4s ease;
+        }
+
+        .onyx-btn:hover .btn-icon {
+            transform: translateX(4px);
+        }
+
+        /* Scan line effect on button */
+        .onyx-btn .scanline {
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.15), transparent);
+            animation: scanline 3s ease-in-out infinite;
+        }
+
+        @keyframes scanline {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: titleEntrance 1s ease-out 1.2s both;
+            z-index: 10;
+        }
+
+        .footer-line {
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.4), transparent);
+            margin-bottom: 4px;
+        }
+
+        .footer-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: rgba(139, 92, 246, 0.35);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+        }
+
+        /* Corner decorations */
+        .corner {
+            position: fixed;
+            width: 60px; height: 60px;
+            z-index: 5;
+            opacity: 0.2;
+        }
+        .corner-tl { top: 20px; left: 20px; border-top: 1px solid #8b5cf6; border-left: 1px solid #8b5cf6; }
+        .corner-tr { top: 20px; right: 20px; border-top: 1px solid #8b5cf6; border-right: 1px solid #8b5cf6; }
+        .corner-bl { bottom: 20px; left: 20px; border-bottom: 1px solid #8b5cf6; border-left: 1px solid #8b5cf6; }
+        .corner-br { bottom: 20px; right: 20px; border-bottom: 1px solid #8b5cf6; border-right: 1px solid #8b5cf6; }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .title { font-size: 2rem; }
+            .subtitle { font-size: 0.8rem; letter-spacing: 0.3em; }
+            .onyx-btn { padding: 14px 36px; font-size: 0.9rem; }
+            .logo-container { width: 110px; height: 110px; }
+            .logo-ring { width: 110px; height: 110px; }
+            .logo-ring-2 { width: 130px; height: 130px; }
+            .logo-icon { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="grid-bg"></div>
+    <div class="center-glow"></div>
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Corner Decorations -->
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- OnyxSoul Icon -->
+        <div class="logo-container">
+            <div class="logo-ring"></div>
+            <div class="logo-ring-2"></div>
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Onyx gem / soul shape -->
+                    <defs>
+                        <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#c4b5fd;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#4c1d95;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.6" />
+                            <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:0.2" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Diamond / gem shape -->
+                    <polygon points="50,5 90,35 75,90 25,90 10,35" fill="url(#gemGrad)" stroke="#a78bfa" stroke-width="1.5" opacity="0.9"/>
+                    <!-- Inner facets -->
+                    <polygon points="50,5 50,50 10,35" fill="rgba(196,181,253,0.2)" />
+                    <polygon points="50,5 90,35 50,50" fill="rgba(139,92,246,0.15)" />
+                    <polygon points="10,35 50,50 25,90" fill="rgba(109,40,217,0.2)" />
+                    <polygon points="90,35 75,90 50,50" fill="rgba(76,29,149,0.3)" />
+                    <polygon points="25,90 75,90 50,50" fill="rgba(109,40,217,0.25)" />
+                    <!-- Center eye / soul -->
+                    <ellipse cx="50" cy="48" rx="14" ry="10" fill="none" stroke="#c4b5fd" stroke-width="1" opacity="0.7"/>
+                    <circle cx="50" cy="48" r="5" fill="#e0d5ff" opacity="0.8">
+                        <animate attributeName="r" values="5;6;5" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="50" cy="48" r="2" fill="#fff" opacity="0.9"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div style="text-align: center;">
+            <h1 class="title">OnyxSoul</h1>
+            <p class="subtitle">Enter The Void</p>
+        </div>
+
+        <!-- The Button -->
+        <div class="onyx-btn-wrapper">
+            <a href="https://sites.google.com/imas.edu.my/onyxsoul/home" target="_blank" class="onyx-btn" id="onyxBtn">
+                <span class="scanline"></span>
+                <span>OnyxSoul</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-line"></div>
+        <span class="footer-text">Made by OnyxSoul</span>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 4 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Mouse trail effect
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.style.position = 'fixed';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.width = '4px';
+            trail.style.height = '4px';
+            trail.style.borderRadius = '50%';
+            trail.style.background = 'rgba(139, 92, 246, 0.5)';
+            trail.style.boxShadow = '0 0 8px rgba(139, 92, 246, 0.4)';
+            trail.style.pointerEvents = 'none';
+            trail.style.zIndex = '1';
+            trail.style.transition = 'all 0.8s ease-out';
+            document.body.appendChild(trail);
+
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                trail.style.transform = 'scale(0)';
+            }, 50);
+
+            setTimeout(() => {
+                trail.remove();
+            }, 900);
+        });
+
+        // Button click ripple effect
+        const btn = document.getElementById('onyxBtn');
+        btn.addEventListener('mousedown', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.left = (e.clientX - rect.left) + 'px';
+            ripple.style.top = (e.clientY - rect.top) + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(139, 92, 246, 0.3)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.transition = 'all 0.6s ease-out';
+            ripple.style.pointerEvents = 'none';
+            btn.appendChild(ripple);
+
+            requestAnimationFrame(() => {
+                ripple.style.width = '300px';
+                ripple.style.height = '300px';
+                ripple.style.opacity = '0';
+            });
+
+            setTimeout(() => ripple.remove(), 700);
+        });
+    </script>
+</body>
+</html>
